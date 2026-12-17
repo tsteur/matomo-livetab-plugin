@@ -31,7 +31,6 @@ class LiveTab extends Plugin
 
     public function getJsFiles(&$jsFiles)
     {
-        $jsFiles[] = 'plugins/LiveTab/javascripts/api.js';
         $jsFiles[] = 'plugins/LiveTab/javascripts/liveTab.js';
     }
 }

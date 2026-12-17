@@ -1,5 +1,10 @@
 ## Changelog
 
+__6.0.0__
+* Support Matomo 6 and retain support for Matomo 5.
+* Keep the counter visible when Matomo changes the page title.
+* Retry failed API calls and request only the configured metric.
+
 __5.0.0__
 * Compatible with Matomo 5
 

@@ -1,10 +1,10 @@
 # Matomo LiveTab Plugin 
 
-[![Build Status](https://travis-ci.org/tsteur/matomo-livetab-plugin.png?branch=master)](https://travis-ci.org/tsteur/matomo-livetab-plugin)
+Requires Matomo 5 or 6 with the Live plugin enabled.
 
 ## Description
 
-This is a plugin for the Open Source Web Analytics platform [Matomo](https://matomo.org). It allows you to keep an eye on the number of live visitors in the browser tab. It displays the number of visits, actions, unique visitors or converted goals in the last X minutes in the browser tab. The number will be updated every minute.
+LiveTab shows a counter in the browser tab for the selected Matomo website. By default it counts visits over the last 30 minutes and refreshes every 60 seconds. In personal settings, each user can choose visits, actions, unique visitors or converted visits, set the time window (1–2880 minutes) and change the refresh interval in seconds.
 
 For better and faster readability the value will be shortened when greater than 1000. For instance to 3.12K or 3.43M.
 
