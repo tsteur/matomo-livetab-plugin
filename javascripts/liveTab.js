@@ -31,7 +31,13 @@ $(document).ready(function () {
     // Matomo rewrites the title when navigating between reports.
     new MutationObserver(function () {
         if (document.title !== prefix + originalTitle) {
+            // Marketplace prepends the plugin name to the already decorated title.
             originalTitle = document.title;
+            if (prefix && originalTitle.startsWith(prefix)) {
+                originalTitle = originalTitle.slice(prefix.length);
+            } else if (prefix) {
+                originalTitle = originalTitle.replace(' - ' + prefix, ' - ');
+            }
             renderTitle();
         }
     }).observe(title, { childList: true, characterData: true, subtree: true });
@@ -47,7 +53,19 @@ $(document).ready(function () {
     }
 
     function request(params) {
-        return window.ajaxHelper.fetch(params, { createErrorNotification: false, abortable: false });
+        // A network failure can leave ajaxHelper.fetch pending indefinitely.
+        var timer;
+        var timeout = new Promise(function (resolve, reject) {
+            timer = window.setTimeout(function () {
+                reject(new Error('LiveTab request timed out'));
+            }, 30000);
+        });
+        var response = Promise.resolve().then(function () {
+            return window.ajaxHelper.fetch(params, { createErrorNotification: false, abortable: false });
+        });
+        return Promise.race([response, timeout]).finally(function () {
+            window.clearTimeout(timer);
+        });
     }
 
     function loadSettings() {

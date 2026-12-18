@@ -9,7 +9,7 @@
     "homepage": "https://matomo.org",
     "license": "GPL-3.0+",
     "require": {
-        "matomo": ">=5.0.0,<7.0.0-b1"
+        "matomo": ">=6.0.0-b1,<7.0.0-b1"
     },
     "support": {
         "issues": "https://github.com/tsteur/matomo-livetab-plugin/issues",

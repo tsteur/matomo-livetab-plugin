@@ -28,7 +28,15 @@ function start(responses, idSite = 7) {
                 return result;
             },
         },
-        setTimeout(callback, delay) { timers.push({ callback, delay }); },
+        setTimeout(callback, delay) {
+            const timer = { callback, delay };
+            timers.push(timer);
+            return timer;
+        },
+        clearTimeout(timer) {
+            const index = timers.indexOf(timer);
+            if (index >= 0) timers.splice(index, 1);
+        },
     };
     vm.runInNewContext(source, {
         document, window,
@@ -63,6 +71,41 @@ test('keeps the active report title and replaces the previous count', async () =
     assert.equal(document.title, '3.12K - Actions');
     await tick(10000);
     assert.equal(document.title, '0 - Actions');
+});
+
+test('keeps one prefix when Marketplace opens and closes plugin details', async () => {
+    const { document, tick } = start([settings, [{ visitors: 0 }], [{ visitors: 1000 }]]);
+    document.title = 'Marketplace - Matomo';
+    await flush();
+    const previous = document.title;
+    document.title = 'Funnels - ' + previous;
+    await flush();
+    assert.equal(document.title, '0 - Funnels - Marketplace - Matomo');
+    document.title = previous;
+    await flush();
+    assert.equal(document.title, '0 - Marketplace - Matomo');
+    await tick(10000);
+    assert.equal(document.title, '1.00K - Marketplace - Matomo');
+});
+
+test('retries stalled settings and counter requests and ignores late responses', async () => {
+    let finish;
+    const stalled = new Promise(resolve => { finish = resolve; });
+    const { document, tick } = start([
+        new Promise(() => {}), settings, [{ visitors: 7 }], stalled, [{ visitors: 9 }],
+    ]);
+    await flush();
+    await tick(30000);
+    await tick(60000);
+    assert.equal(document.title, '7 - Dashboard');
+    await tick(10000);
+    await tick(30000);
+    assert.equal(document.title, '7 - Dashboard');
+    await tick(10000);
+    assert.equal(document.title, '9 - Dashboard');
+    finish([{ visitors: 8 }]);
+    await flush();
+    assert.equal(document.title, '9 - Dashboard');
 });
 
 test('retries settings and counters without displaying false zeros', async () => {

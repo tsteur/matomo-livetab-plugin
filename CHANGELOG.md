@@ -1,9 +1,9 @@
 ## Changelog
 
 __6.0.0__
-* Support Matomo 6 and retain support for Matomo 5.
+* Support Matomo 6. Matomo 5 releases remain on the 5.x-dev branch.
 * Keep the counter visible when Matomo changes the page title.
-* Retry failed API calls and request only the configured metric.
+* Retry failed or stalled API calls and request only the configured metric.
 
 __5.0.0__
 * Compatible with Matomo 5
